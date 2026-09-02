@@ -1,0 +1,28 @@
+{
+  "benchmark_config": {
+    "snapshot_bank": "publication_final_results/common_bqm_snapshot_bank.npz",
+    "output_dir": "publication_solver_benchmark",
+    "cplex_time_limit_s": 30.0,
+    "cplex_mip_gap": 0.01,
+    "cplex_threads": 0,
+    "cplex_log_output": false,
+    "run_cplex_scratch": true,
+    "run_cplex_sa_mipstart": true,
+    "sa_num_reads": 2000,
+    "sa_num_sweeps": 10000,
+    "sa_seed": 4242
+  },
+  "snapshot_bank": "publication_final_results/common_bqm_snapshot_bank.npz",
+  "n_snapshots": 13,
+  "logical_variables": 600,
+  "logical_edges": 18000,
+  "logical_degree": 60,
+  "summary": {
+    "n_snapshots": 13,
+    "mean_SA_certified_relative_gap": 11.30188463499335,
+    "max_SA_certified_relative_gap": 13.90739386184212,
+    "fraction_SA_equal_best_observed_within_1e-6": 1.0,
+    "mean_SA_minus_best_observed": 6.239861249923706e-08
+  },
+  "interpretation_note": "All methods solve identical frozen BQMs. SA certified gaps use the strongest valid CPLEX lower bound after restoring the dropped physical-objective constant."
+}

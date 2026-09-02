@@ -1,0 +1,26 @@
+{
+  "event": "high_snsp",
+  "recommended_Q": 10000.0,
+  "recommended_lam": 250.0,
+  "recommended_lambda_over_Q": 0.025,
+  "recommended_rho_switch": 6250.0,
+  "recommended_rho_over_lambda": 25.0,
+  "recommended_alpha_flex": 0.1,
+  "meets_publication_rule": false,
+  "selection_rule": "No Stage-B case passed the full rule; saved the best available case for diagnosis only.",
+  "selected_metrics": {
+    "requested_flex_kWh": 63.13588724090447,
+    "served_flex_kWh": 15.68468139844201,
+    "flex_delivery_fraction": 0.24842735382168227,
+    "temp_RMSE_C": 0.2916246085459001,
+    "max_abs_temp_dev_C": 0.8721919346731148,
+    "fraction_outside_comfort_band": 0.0,
+    "switches_per_home_hour": 2.046666666666667
+  },
+  "screening_thresholds": {
+    "min_flex_delivery_fraction": 0.8,
+    "max_switches_per_home_hour": 2.5,
+    "max_abs_temp_dev_C": 1.0,
+    "max_fraction_outside_band": 0.005
+  }
+}

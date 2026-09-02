@@ -1,0 +1,4 @@
+event,start,end,selection_score,criterion,mean_snsp_pct,min_snsp_pct,max_snsp_pct,n_samples_ge_high_threshold,fraction_samples_ge_high_threshold,mean_wind_MW,max_positive_3h_wind_ramp_MW
+high_snsp,2024-02-02 16:00:00,2024-02-02 22:00:00,320.4924,max samples >= threshold; tie-break by cumulative SNSP excess,74.45128333333334,73.3129,75.526,72,1.0,3476.0,54.0
+wind_ramp,2024-02-20 22:00:00,2024-02-21 04:00:00,1572.0,6-hour context containing largest positive 3h wind ramp,60.48484166666666,45.8698,71.5375,12,0.16666666666666666,2626.7083333333335,1572.0
+neutral_control,2024-02-18 15:45:00,2024-02-18 21:45:00,-0.006599999999998829,no >=70% samples; mean SNSP nearest neutral target,54.9934,50.3408,64.1606,0,0.0,2176.5833333333335,684.0

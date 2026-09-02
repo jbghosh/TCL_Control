@@ -1,0 +1,57 @@
+{
+  "python_sampler_class": "LeapHybridSampler",
+  "imported_hybrid_class": "LeapHybridBQMSampler",
+  "solver_name": "hybrid_binary_quadratic_model_version2p",
+  "solver_id": "hybrid_binary_quadratic_model_version2p",
+  "quota_conversion_rate": 1,
+  "properties": {
+    "minimum_time_limit": [
+      [
+        1,
+        3.0
+      ],
+      [
+        1024,
+        3.0
+      ],
+      [
+        4096,
+        10.0
+      ],
+      [
+        10000,
+        40.0
+      ],
+      [
+        30000,
+        200.0
+      ],
+      [
+        100000,
+        600.0
+      ],
+      [
+        1000000,
+        600.0
+      ]
+    ],
+    "maximum_time_limit_hrs": 24.0,
+    "maximum_number_of_variables": 1000000,
+    "maximum_number_of_biases": 200000000,
+    "parameters": {
+      "time_limit": "Maximum runtime, in seconds, requested for the problem submission."
+    },
+    "supported_problem_types": [
+      "bqm"
+    ],
+    "version": "2.4",
+    "category": "hybrid",
+    "quota_conversion_rate": 1
+  },
+  "parameters": {
+    "time_limit": [
+      "parameters"
+    ],
+    "label": []
+  }
+}

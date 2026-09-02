@@ -1,0 +1,18 @@
+{
+  "output_dir": "/Users/kumarghosh/Desktop/other_projects_till_Jul_5/Energy_mix/Control_DWave/pubrun_work/manuscript_figures_pdf",
+  "figures": [
+    "fig1_event_selection.pdf",
+    "fig2_high_snsp_power.pdf",
+    "fig3_high_snsp_flexibility.pdf",
+    "fig4_high_snsp_temperatures.pdf",
+    "fig5_high_snsp_cost_residuals.pdf",
+    "fig6_cross_event_summary.pdf",
+    "fig7_qubo_structure_scaling.pdf",
+    "figS1_wind_ramp_power.pdf",
+    "figS2_wind_ramp_flexibility.pdf",
+    "figS3_low_activation_power.pdf",
+    "figS4_retuning_lambda_delivery.pdf",
+    "figS5_retuning_comfort.pdf",
+    "figS6_retuning_cycling.pdf"
+  ]
+}

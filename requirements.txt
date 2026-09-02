@@ -1,0 +1,8 @@
+numpy
+pandas
+matplotlib
+scipy
+requests
+docplex
+cplex
+dwave-ocean-sdk

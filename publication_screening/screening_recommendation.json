@@ -1,0 +1,6 @@
+{
+  "event": "high_snsp",
+  "recommended_alpha_flex": null,
+  "recommended_rho_switch": null,
+  "selection_rule": "No case passed the configured screening rule; inspect Pareto table manually."
+}

@@ -1,0 +1,4 @@
+event,MPC_steps,logical_variables_per_BQM,quadratic_edges_per_BQM,logical_degree,requested_seconds,requested_minutes
+high_snsp,72,600,18000,60,2160.0,36.0
+wind_ramp,72,600,18000,60,2160.0,36.0
+neutral_control,72,600,18000,60,2160.0,36.0
