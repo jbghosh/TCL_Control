@@ -148,6 +148,12 @@ def solve_dwave_hybrid(
 
     info = dict(getattr(sampleset, "info", {}) or {})
     timing = dict(info.get("timing", {}) or {}) if isinstance(info.get("timing", {}), dict) else {}
+    if not timing:
+        # Leap hybrid solvers report run_time, charge_time and qpu_access_time at the top
+        # level of SampleSet.info, in microseconds. Earlier versions of this module looked
+        # only under info["timing"], so the flattened timing columns of the archived
+        # campaign are empty; the raw values are preserved in sampleset_info_json.
+        timing = {k: info[k] for k in ("run_time", "charge_time", "qpu_access_time") if k in info}
     solver = getattr(sampler, "solver", None)
 
     meta = {
@@ -334,8 +340,10 @@ def run_dwave_hybrid_closed_loop(
 
         if verbose:
             timing = meta.get("timing", {}) or {}
-            charge = timing.get("charge_time", timing.get("run_time", np.nan)) if isinstance(timing, dict) else np.nan
-            print(f"    wall={wall[t]:.2f}s | P={p0:.3f}kW | H={hd:.6e} | charge/run={charge}")
+            run_us = timing.get("run_time", np.nan) if isinstance(timing, dict) else np.nan
+            qpu_us = timing.get("qpu_access_time", np.nan) if isinstance(timing, dict) else np.nan
+            print(f"    wall={wall[t]:.2f}s | P={p0:.3f}kW | H={hd:.6e} | "
+                  f"run={float(run_us)/1e6:.3f}s | qpu={float(qpu_us)/1e6:.3f}s")
 
         if cp_path is not None and checkpoint_every_step:
             _save_checkpoint(
@@ -424,6 +432,9 @@ def dwave_step_diagnostics(result: dict, timestamps: Iterable) -> pd.DataFrame:
             "timing_charge_time": timing.get("charge_time", np.nan),
             "timing_run_time": timing.get("run_time", np.nan),
             "timing_qpu_access_time": timing.get("qpu_access_time", np.nan),
+            # Hybrid timing fields are in microseconds; seconds are added for convenience.
+            "run_time_s": float(timing.get("run_time", np.nan)) / 1e6,
+            "qpu_access_time_s": float(timing.get("qpu_access_time", np.nan)) / 1e6,
             "sampleset_info_json": json.dumps(_json_safe(meta.get("sampleset_info", {})), sort_keys=True),
         }
         # Preserve any additional returned timing keys without assuming units/availability.
