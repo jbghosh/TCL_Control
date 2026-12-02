@@ -2,7 +2,7 @@
 
 Code, data and archived results for the paper
 
-> **Quantum-Hybrid Control of a Heat-Pump Fleet in Closed Loop: Exact Penalty-Free Binary Model Predictive Control for Comfort-Preserving Grid Flexibility**
+> **Comfort-Preserving Grid Flexibility from Residential Heat-Pump Fleets: Exact Binary Model Predictive Control with a Quantum-Hybrid Solver in the Loop**
 > Kumar Ghosh (E.ON Digital Technology GmbH; Trinity College Dublin) and Biswajit Basu (Trinity College Dublin)
 
 ## What this repository shows
@@ -39,7 +39,7 @@ Run from the repository root. Each step reads the outputs of the previous one.
 | 5 | `06_dwave_hybrid_manuscript_analysis_and_plots.ipynb` | analysis tables (also writes the figures of the earlier draft) | archive only |
 | 6 | **`07_manuscript_figures.ipynb`** or `python make_manuscript_figures.py --root .` | `manuscript_figures_pdf/` | archive only |
 
-Step 6 rebuilds **every manuscript figure and every derived number** (`manuscript_figures_pdf/manuscript_numbers.json`) from the archived results. It calls no solver. Steps 1 to 5 are already executed and their outputs are included, so the paper can be checked without any solver licence or D-Wave account.
+Step 6 rebuilds **every manuscript figure, the graphical abstract and every derived number** (`manuscript_figures_pdf/manuscript_numbers.json`) from the archived results. It calls no solver. Steps 1 to 5 are already executed and their outputs are included, so the paper can be checked without any solver licence or D-Wave account.
 
 ### Final configuration
 

@@ -200,6 +200,64 @@ def fig_overview(A: Archive, out: Path, nums: dict):
 
 
 # ----------------------------------------------------------------------------
+# Graphical abstract (separate submission file, readable at 13 cm width)
+# ----------------------------------------------------------------------------
+def graphical_abstract(A: Archive, out: Path, nums: dict):
+    W, H = 5.2, 2.95
+    fig = plt.figure(figsize=(W, H))
+    bg = fig.add_axes([0, 0, 1, 1])
+    bg.set_xlim(0, 100); bg.set_ylim(0, 100); bg.axis("off")
+    bg.text(50, 94, "Heat pumps as a comfort-safe grid battery", ha="center", va="center",
+            fontsize=11.5, fontweight="bold", color="#1a1a1a")
+    cols = ["#56B4E9", "#0072B2", C_DW]
+    titles = ["Real grid, real homes", "Exact binary MPC", "Flexibility delivered"]
+    lines = [["EirGrid wind, demand", "and SNSP, Feb 2024", "50 Irish homes,", "5 archetypes"],
+             ["States removed exactly", "600 bits, 0 penalties", "D-Wave hybrid solver", "every 5 minutes"],
+             None]
+    x0s, w, y0, h = [2, 35.5, 69], 29, 26, 58
+    for k in range(3):
+        x0 = x0s[k]
+        bg.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0.3,rounding_size=2",
+                                    lw=1.4, edgecolor=cols[k], facecolor="white"))
+        bg.add_patch(FancyBboxPatch((x0, y0 + h - 11), w, 11, boxstyle="round,pad=0.3,rounding_size=2",
+                                    lw=0, facecolor=cols[k]))
+        bg.text(x0 + w / 2, y0 + h - 5.5, titles[k], ha="center", va="center", fontsize=8.6,
+                fontweight="bold", color="white")
+        if lines[k]:
+            for j, t in enumerate(lines[k]):
+                bg.text(x0 + w / 2, y0 + h - 18 - j * 9.2, t, ha="center", va="center", fontsize=8.0)
+        if k < 2:
+            bg.add_patch(FancyArrowPatch((x0 + w + 0.6, y0 + h / 2), (x0s[k + 1] - 0.6, y0 + h / 2),
+                                         arrowstyle="-|>", mutation_scale=11, lw=1.5, color="#333333"))
+    # mini plot of delivered flexibility in the high-SNSP event
+    tr = A.trace("high_snsp")
+    axm = fig.add_axes([(x0s[2] + 5.0) / 100, (y0 + 5) / 100, (w - 7.0) / 100, (h - 20) / 100])
+    hrs = np.arange(len(tr)) * DT_H
+    axm.fill_between(hrs, 0, tr.flex_request_kW, color="#BBBBBB", alpha=0.5, lw=0, label="request")
+    axm.plot(hrs, np.maximum(tr.Pagg_DWave_hybrid_kW - tr.P_base_kW, 0), color=C_DW, lw=1.3, label="served")
+    axm.set_xticks([0, 3, 6]); axm.set_xticklabels(["0 h", "3 h", "6 h"], fontsize=6.8)
+    axm.set_yticks([0, 5, 10]); axm.tick_params(axis="y", labelsize=6.8, pad=1)
+    axm.tick_params(axis="x", pad=1)
+    axm.set_ylabel("kW", fontsize=7, labelpad=1)
+    axm.legend(fontsize=6.5, loc="upper right", handlelength=1.2, borderaxespad=0.2)
+    axm.grid(alpha=0.2)
+    stats = [(f"{nums['high_dw_served_kWh']:.1f} kWh", "served in a 6-h event"),
+             ("0", "comfort violations"),
+             (f"~{nums['scale_mean_MW']:.0f} MW", "at Ireland's 2030 target")]
+    for k, (big, small) in enumerate(stats):
+        cx = 18 + k * 32
+        bg.text(cx, 14, big, ha="center", va="center", fontsize=12, fontweight="bold", color=C_DW)
+        bg.text(cx, 5.5, small, ha="center", va="center", fontsize=7.8, color="#333333")
+    fig.savefig(out / "graphical_abstract.pdf")
+    fig.savefig(out / "graphical_abstract.png", dpi=320)
+    if SHOW_INLINE:
+        plt.show()
+    else:
+        plt.close(fig)
+    print("wrote graphical_abstract.pdf/.png")
+
+
+# ----------------------------------------------------------------------------
 # Figure 2: event selection from the full month
 # ----------------------------------------------------------------------------
 def fig_events(A: Archive, out: Path):
@@ -538,7 +596,8 @@ def fig_hybrid_timing(A: Archive, out: Path, timing: pd.DataFrame):
 def fig_frontier(A: Archive, out: Path, E_max_per_C: float, E_req: float):
     r = pd.read_csv(A.retune / "retuning_results.csv")
     S = r[(r.stage.astype(str) == "A") & np.isclose(r.rho_over_lambda, 25.0)].sort_values("lambda_tracking")
-    fig, axes = plt.subplots(1, 2, figsize=(FULL_W, 3.6), constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(FULL_W, 3.6), constrained_layout=True,
+                             gridspec_kw=dict(width_ratios=[1.3, 1]))
     ax = axes[0]
     dgrid = np.linspace(0.7, 2.8, 100)
     ax.fill_between(dgrid, E_max_per_C * dgrid, 400, color="#E3E3E3", lw=0)
@@ -552,14 +611,23 @@ def fig_frontier(A: Archive, out: Path, E_max_per_C: float, E_req: float):
     ax.scatter(S.max_abs_temp_dev_C[ok], S.served_flex_kWh[ok], s=80, color=C_SA, zorder=4,
                label="Inside band")
     for _, row in S.iterrows():
+        off = (-14, -16) if row.lambda_tracking >= 10000 else (5, -13)
         ax.annotate(rf"{row.lambda_tracking:g}", (row.max_abs_temp_dev_C, row.served_flex_kWh),
-                    textcoords="offset points", xytext=(5, -13), fontsize=9.4)
+                    textcoords="offset points", xytext=off, fontsize=9.4)
     ax.set_xlim(0.7, 2.8)
     ax.set_ylim(0, 130)
     ax.set_xlabel(r"Max $|\theta-\theta^{\rm set}|$ [°C]")
     ax.set_ylabel("Served uplift [kWh]")
     ax.legend(fontsize=9.2, loc="upper right")
     panel_letter(ax, "a", r"Frontier (labels: $\lambda$)")
+    # Right axis: the same energy scaled to Ireland's 2030 target of 400,000 heat pumps.
+    scale = 400_000 / 50 / 1000.0  # kWh for 50 homes -> MWh for 400,000 homes
+    axn = ax.twinx()
+    axn.set_ylim(ax.get_ylim()[0] * scale, ax.get_ylim()[1] * scale)
+    axn.set_ylabel("Ireland 2030 [MWh/event]", color="#555555")
+    axn.tick_params(axis="y", colors="#555555")
+    axn.spines["right"].set_visible(True)
+    axn.grid(False)
     ax = axes[1]
     ax.semilogx(S.lambda_over_Q, 100 * S.flex_delivery_fraction, marker="o", color=C_SA, lw=2.2, ms=7)
     ax.set_xlabel(r"Tracking-weight ratio $\lambda/Q$")
@@ -802,6 +870,7 @@ def main():
     nums = derived_numbers(A, J, model, cfg, D, timing, ci)
 
     fig_overview(A, out, nums)
+    graphical_abstract(A, out, nums)
     fig_events(A, out)
     fig_qubo_structure(A, out, J, model)
     fig_power_flex(A, out, "high_snsp", "fig_highsnsp_power_flex")
